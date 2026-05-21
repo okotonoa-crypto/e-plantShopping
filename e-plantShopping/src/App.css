@@ -1,0 +1,123 @@
+/* App.css — Paradise Nursery Global Styles */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', serif;
+  background: #faf7f2;
+  color: #2c3e2d;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Landing Page Background Image ──────────────────────────────────────── */
+.landing-page {
+  min-height: 100vh;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 8% 60px;
+  overflow: hidden;
+  flex-wrap: wrap;
+  gap: 40px;
+
+  /* Real background image from Unsplash */
+  background-image: url('https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=1920&h=1080&fit=crop');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Dark overlay on top of background image */
+.landing-page::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(10, 30, 18, 0.88) 0%,
+    rgba(26, 71, 49, 0.80) 50%,
+    rgba(10, 30, 18, 0.75) 100%
+  );
+  z-index: 0;
+}
+
+/* Radial green glow accent */
+.landing-page::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 20% 80%,
+    rgba(45, 122, 79, 0.25) 0%,
+    transparent 55%
+  );
+  z-index: 0;
+}
+
+/* ─── Floating leaf animation ─────────────────────────────────────────────── */
+@keyframes floatLeaf {
+  0%, 100% { transform: translateY(0px) rotate(0deg); opacity: 0.12; }
+  33%       { transform: translateY(-18px) rotate(5deg); opacity: 0.2; }
+  66%       { transform: translateY(-10px) rotate(-4deg); opacity: 0.15; }
+}
+
+.floating-leaf {
+  position: absolute;
+  z-index: 1;
+  animation: floatLeaf 7s ease-in-out infinite;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* ─── Card hover effects ──────────────────────────────────────────────────── */
+.plant-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 36px rgba(26, 71, 49, 0.18) !important;
+}
+
+.plant-card:hover img {
+  transform: scale(1.06);
+}
+
+/* ─── Button hover states ─────────────────────────────────────────────────── */
+.add-btn:not(:disabled):hover {
+  background: #2d7a4f !important;
+  transform: scale(1.03);
+}
+
+.checkout-btn:hover {
+  background: #2d7a4f !important;
+}
+
+.continue-btn:hover {
+  background: rgba(45, 122, 79, 0.08) !important;
+}
+
+/* ─── Scrollbar ───────────────────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #f0f4f1; }
+::-webkit-scrollbar-thumb { background: #a5d6a7; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #2d7a4f; }
+
+/* ─── Responsive adjustments ─────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .landing-page {
+    flex-direction: column;
+    padding: 60px 6% 48px;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .cart-layout {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cart-row {
+    flex-wrap: wrap;
+  }
+}
