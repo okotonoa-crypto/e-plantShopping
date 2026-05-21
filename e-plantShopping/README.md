@@ -42,7 +42,7 @@ npm run dev
 
 ## Deployment
 
-Deployed via GitHub Pages at: https://okotonoa.github.io/paradise-nursery
+Deployed via GitHub Pages at: https://okotonoa.github.io/e-plantShopping
 
 ## Course
 
